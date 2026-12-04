@@ -1,0 +1,145 @@
+{
+  "dataset": {
+    "raw_rows": 200,
+    "dropped_columns": [
+      "Unnamed: 0"
+    ],
+    "clean_rows": 200,
+    "missing_values": {
+      "TV": 0,
+      "Radio": 0,
+      "Newspaper": 0,
+      "Sales": 0
+    },
+    "duplicate_rows": 0,
+    "iqr_outlier_counts": {
+      "TV": 0,
+      "Radio": 0,
+      "Newspaper": 2,
+      "Sales": 0
+    },
+    "correlations_with_sales": {
+      "TV": 0.7822,
+      "Radio": 0.5762,
+      "Newspaper": 0.2283,
+      "Total_Spend": 0.8677
+    },
+    "summary_by_budget_segment": {
+      "Low Budget": {
+        "TV": 50.61,
+        "Radio": 19.45,
+        "Newspaper": 24.6,
+        "Sales": 8.95
+      },
+      "Medium Budget": {
+        "TV": 151.06,
+        "Radio": 22.57,
+        "Newspaper": 29.02,
+        "Sales": 14.16
+      },
+      "High Budget": {
+        "TV": 239.51,
+        "Radio": 27.76,
+        "Newspaper": 38.02,
+        "Sales": 18.96
+      }
+    }
+  },
+  "split": {
+    "train_size": 160,
+    "test_size": 40
+  },
+  "feature_selection_f_test": {
+    "TV": {
+      "f_statistic": 228.466,
+      "p_value": 1.684e-32
+    },
+    "Radio": {
+      "f_statistic": 85.416,
+      "p_value": 1.573e-16
+    },
+    "Newspaper": {
+      "f_statistic": 9.476,
+      "p_value": 0.002454
+    }
+  },
+  "ols_coefficients": {
+    "intercept": 2.9791,
+    "TV": 0.0447,
+    "Radio": 0.1892,
+    "Newspaper": 0.0028
+  },
+  "best_model": "Polynomial (Deg 2) + Ridge",
+  "models": {
+    "Linear Regression": {
+      "cv_mean_r2": 0.8703,
+      "cv_std_r2": 0.0718,
+      "cv_mean_rmse": 1.6758,
+      "test_r2": 0.8994,
+      "test_rmse": 1.7816,
+      "test_mae": 1.4608,
+      "test_mape_pct": 15.2
+    },
+    "Ridge Regression (alpha=1.0)": {
+      "cv_mean_r2": 0.8705,
+      "cv_std_r2": 0.0703,
+      "cv_mean_rmse": 1.677,
+      "test_r2": 0.8988,
+      "test_rmse": 1.7872,
+      "test_mae": 1.4643,
+      "test_mape_pct": 15.2
+    },
+    "Lasso Regression (alpha=0.1)": {
+      "cv_mean_r2": 0.8726,
+      "cv_std_r2": 0.0672,
+      "cv_mean_rmse": 1.6681,
+      "test_r2": 0.8983,
+      "test_rmse": 1.7913,
+      "test_mae": 1.4613,
+      "test_mape_pct": 15.03
+    },
+    "Polynomial (Deg 2) + Ridge": {
+      "cv_mean_r2": 0.9771,
+      "cv_std_r2": 0.0219,
+      "cv_mean_rmse": 0.6714,
+      "test_r2": 0.9878,
+      "test_rmse": 0.621,
+      "test_mae": 0.4848,
+      "test_mape_pct": 4.94
+    },
+    "Random Forest (200 trees)": {
+      "cv_mean_r2": 0.9662,
+      "cv_std_r2": 0.0126,
+      "cv_mean_rmse": 0.8935,
+      "test_r2": 0.9818,
+      "test_rmse": 0.7577,
+      "test_mae": 0.6289,
+      "test_mape_pct": 5.49
+    },
+    "Gradient Boosting (150 trees)": {
+      "cv_mean_r2": 0.9685,
+      "cv_std_r2": 0.0122,
+      "cv_mean_rmse": 0.8604,
+      "test_r2": 0.9829,
+      "test_rmse": 0.7337,
+      "test_mae": 0.6127,
+      "test_mape_pct": 5.04
+    }
+  },
+  "permutation_importance": {
+    "TV": 1.377,
+    "Radio": 0.5653,
+    "Newspaper": 0.0002
+  },
+  "marginal_sales_lift_per_plus_10k_spend": {
+    "TV": 0.4205,
+    "Radio": 1.9369,
+    "Newspaper": 0.0389
+  },
+  "budget_reallocation_simulation": {
+    "baseline_median_sales_k_units": 14.6091,
+    "reallocated_sales_k_units": 16.96,
+    "budget_shifted_from_newspaper_k_usd": 20.0,
+    "projected_sales_gain_k_units": 2.3509
+  }
+}
